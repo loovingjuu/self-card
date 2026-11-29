@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>swackie.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!--
+  swackie-card: index.html + css/style.css + js/script.js, no libraries. Only the Google Fonts <link> in <head> loads from the internet.
+  Where to edit:
+    - Window title ........ <h1> inside .title (this file)
+    - Messages ............ <div id="msgs"> (pairs of .who + .bub)
+    - Commission box ...... <section class="panel p-com">
+    - Profile text ........ <div class="page" id="pg0"> (tab 01), #pg1 (tab 02), #pg2 (tab 03)
+    - Profile photo ....... js/script.js, look for "placeholder photo" and set photo.src to your image
+    - Music ............... const MUSIC = [] in js/script.js, e.g. ['music/song.mp3'] (put the files in the music/ folder) (autoplay is blocked by
+                            browsers, so visitors press play). Clicking "MP3" lets anyone load their own files.
+    - CPU readout ......... an estimate of how busy the device is (js/script.js, "CPU readout"), not the real number
+    - Colors / sizes ...... CSS variables at the top of css/style.css
+  Carrd: its Embed only takes one block of code, so use the single-file version (swackie-card.html) there.
+-->
+<main class="stage" id="stage">
+  <div class="win" id="win">
+    <div class="title">
+      <h1>https://github.com/loovingjuu</h1>
+      <div class="ctl">
+        <button type="button" id="min" aria-label="Minimize"><svg viewBox="0 0 11 11" aria-hidden="true"><rect x="0" y="8" width="9" height="3" fill="currentColor"/></svg></button>
+        <button type="button" id="max" aria-label="Maximize"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1h9v9H1z" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="1" width="9" height="3" fill="currentColor"/></svg></button>
+        <button type="button" id="cls" aria-label="Close"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1l9 9M10 1l-9 9" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
+    </div>
+
+    <div class="body">
+      <section class="panel p-msg" aria-label="Messages">
+        <div class="view msgs" id="msgs" tabindex="0">
+          <div class="mh">Messages</div>
+          <div class="who">Me : 09:04 PM</div>
+          <div class="bub">is Sevika in love with me?? UHH YESS</div>
+          <div class="who">Unknown : 09:06 PM</div>
+          <div class="bub">u're DELLUSIONAL</div>
+          <div class="who">Me : 09:07 PM</div>
+          <div class="bub">no. she looked at me twice. TWICE</div>
+          <div class="who">Unknown : 09:08 PM</div>
+          <div class="bub">she was looking at the wall</div>
+        </div>
+        <div class="sb"><button class="arr up" type="button" aria-label="Scroll up"></button><div class="track"><div class="thumb"></div></div><button class="arr down" type="button" aria-label="Scroll down"></button></div>
+      </section>
+
+      <section class="panel p-com" aria-label="Commission">
+        <div class="view com" tabindex="0">
+          <h2>Web projects for hiren<br>STATUS: OPEN!</h2>
+          <p>Need a small<br>website or project <a href="https://github.com/loovingjuu" target="_blank" rel="noopener">Check my work!</a></p>
+          <div class="opts" role="radiogroup" aria-label="Commission interest">
+            <label class="opt"><input type="radio" name="c" value="yes"> Yes!</label>
+            <label class="opt"><input type="radio" name="c" value="int"> I'm interest</label>
+            <label class="opt"><input type="radio" name="c" value="later"> Maybe later</label>
+          </div>
+          <p class="reply" id="reply" aria-live="polite"></p>
+        </div>
+        <div class="sb"><button class="arr up" type="button" aria-label="Scroll up"></button><div class="track"><div class="thumb"></div></div><button class="arr down" type="button" aria-label="Scroll down"></button></div>
+      </section>
+
+      <section class="panel p-prof" aria-label="Profile">
+        <div class="view prof" id="profView" tabindex="0">
+          <div class="page" id="pg0">
+            <h2><svg class="pin" viewBox="0 0 14 20" fill="#111" aria-hidden="true"><rect x="2" y="0" width="10" height="3"/><rect x="4" y="3" width="6" height="7"/><rect x="1" y="10" width="12" height="3"/><rect x="6" y="13" width="2" height="7"/></svg>My profile<svg class="pin" viewBox="0 0 14 20" fill="#111" aria-hidden="true"><rect x="2" y="0" width="10" height="3"/><rect x="4" y="3" width="6" height="7"/><rect x="1" y="10" width="12" height="3"/><rect x="6" y="13" width="2" height="7"/></svg></h2>
+            <label class="photo" title="Click to change the photo">
+              <img id="photo" alt="Profile picture">
+              <input class="vh" id="file" type="file" accept="image/*" aria-label="Change profile picture">
+            </label>
+            <p class="txt"><span class="pill">Welcome</span> Hi? i'm Justin, just a regular student living somewhere on earth. welcome to my little corner of the internet (cheers).</p>
+            <p class="txt">i love coding and sometimes i go quiet for a few weeks because of school.</p>
+            <p class="txt">this place is still under construction, so things might move around.</p>
+            <p class="txt">Project requests are open. check the box on the left to see my projects!</p>
+          </div>
+
+          <div class="page" id="pg1" hidden>
+            <h2>Gallery</h2>
+            <div class="tiles">
+              <div class="tile">art 01</div><div class="tile">art 02</div>
+              <div class="tile">art 03</div><div class="tile">art 04</div>
+            </div>
+          </div>
+
+          <div class="page hi" id="pg2" hidden>
+            <h2>Say hi</h2>
+            <form id="hiForm" autocomplete="off">
+              <label for="hiMsg">Leave a message</label>
+              <input type="text" id="hiMsg" maxlength="80" placeholder="type something...">
+              <button class="push" type="submit">Send</button>
+            </form>
+            <p class="txt">It shows up in the Messages box.</p>
+          </div>
+        </div>
+        <div class="sb"><button class="arr up" type="button" aria-label="Scroll up"></button><div class="track"><div class="thumb"></div></div><button class="arr down" type="button" aria-label="Scroll down"></button></div>
+      </section>
+    </div>
+
+    <div class="bar">
+      <div class="vol"><span>Vol:</span><span aria-hidden="true">-</span><input type="range" id="vol" min="0" max="100" value="55" aria-label="Volume"><span aria-hidden="true">+</span></div>
+      <div class="mp3">
+        <button class="pp" id="pp" type="button" aria-label="Pause"></button>
+        <label class="mp3t" title="Click to add music"><span>MP3</span><input class="vh" id="music" type="file" accept="audio/*" multiple aria-label="Add music"></label>
+        <div class="eq" id="eq" aria-hidden="true"></div>
+        <audio id="aud" preload="none"></audio>
+        <button class="spk" id="spk" type="button" aria-label="Mute"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M3 5h4l5-4v14l-5-4H3z" fill="#222"/><g class="waves" fill="none" stroke="#222" stroke-width="1.6"><path d="M15 4q3 4 0 8"/><path d="M18 2q5 6 0 12"/></g></svg></button>
+      </div>
+    </div>
+
+    <div class="status">
+      <button class="cell" id="helpCell" type="button">Press F1 for help</button>
+      <div class="cell" id="slide">Slide 1</div>
+      <div class="cell" id="cpu">CPU Usage: 14%</div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Pages">
+    <button class="tab" role="tab" type="button" aria-selected="true">01</button>
+    <button class="tab" role="tab" type="button" aria-selected="false">02</button>
+    <button class="tab" role="tab" type="button" aria-selected="false">03</button>
+  </div>
+</main>
+
+<div class="dlg" id="dlg" hidden>
+  <div class="win" role="dialog" aria-modal="true" aria-label="Help">
+    <div class="title"><h1>Help</h1></div>
+    <div class="in">
+      <ul>
+        <li>Tabs 01 to 03 switch the right panel.</li>
+        <li>Click the photo to change it.</li>
+        <li>Tab 03 sends a message into the Messages box.</li>
+        <li>The Vol slider drives the MP3 bars.</li>
+      </ul>
+      <button class="push" id="dlgOk" type="button">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
