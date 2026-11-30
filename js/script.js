@@ -6,7 +6,7 @@
   /* placeholder photo (swap for your own: click it on the page, or set #photo src) */
   const ph = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 135"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f8f8f"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs><rect width="222" height="135" fill="url(#g)"/><ellipse cx="111" cy="56" rx="27" ry="33" fill="#dcdcdc"/><path d="M36 135c5-32 30-44 75-44s70 12 75 44z" fill="#cdcdcd"/><text x="111" y="126" text-anchor="middle" font-family="Arial" font-size="10" fill="#444">click to change photo</text></svg>';
   const photo = $('#photo');
-  photo.src = 'public/download (2).jpeg';
+  photo.src = 'public/self card .jpeg';
   $('#file').addEventListener('change', e => {
     const f = e.target.files[0];
     if (!f) return;
@@ -129,7 +129,7 @@
   });
   /* music: list your own audio files here, e.g. const MUSIC = ['music/song.mp3'];
      Visitors can also click "MP3" to load audio files from their own device. */
-  const MUSIC = [];
+    
   const aud = $('#aud');
   let tracks = MUSIC.slice(), ti = 0, blobs = [];
   aud.volume = +vol.value / 100;
